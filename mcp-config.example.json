@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "httppilot": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--directory", "/path/to/httppilot", "httppilot"],
+      "tools": ["*"]
+    }
+  }
+}
