@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from contextlib import suppress
 from typing import Any
 
 import httpx
@@ -45,10 +46,8 @@ def _build_result(response: httpx.Response) -> dict[str, Any]:
     # Try to parse body as JSON for convenience
     content_type = response.headers.get("content-type", "")
     if "json" in content_type:
-        try:
+        with suppress(Exception):
             result["json"] = response.json()
-        except Exception:  # noqa: BLE001
-            pass
     return result
 
 
@@ -123,7 +122,7 @@ def http_post(
 
 
 @mcp.tool()
-def http_request(
+def http_request(  # noqa: PLR0913
     method: str,
     url: str,
     headers: dict[str, str] | None = None,

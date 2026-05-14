@@ -3,10 +3,9 @@
 from __future__ import annotations
 
 import httpx
-import pytest
 import respx
 
-from httppilot.server import http_get, http_post, http_request
+from httppilot.server import _MAX_RESPONSE_BYTES, http_get, http_post, http_request
 
 
 @respx.mock
@@ -22,9 +21,7 @@ def test_http_get_success() -> None:
 
 @respx.mock
 def test_http_get_with_params() -> None:
-    respx.get("https://example.com/search", params={"q": "test"}).mock(
-        return_value=httpx.Response(200, text="results")
-    )
+    respx.get("https://example.com/search", params={"q": "test"}).mock(return_value=httpx.Response(200, text="results"))
     result = http_get("https://example.com/search", params={"q": "test"})
     assert result["status_code"] == 200
 
@@ -104,8 +101,6 @@ def test_http_request_both_bodies_rejected() -> None:
 
 @respx.mock
 def test_truncation() -> None:
-    from httppilot.server import _MAX_RESPONSE_BYTES
-
     large_body = "x" * (_MAX_RESPONSE_BYTES + 100)
     respx.get("https://example.com/large").mock(return_value=httpx.Response(200, text=large_body))
     result = http_get("https://example.com/large")
